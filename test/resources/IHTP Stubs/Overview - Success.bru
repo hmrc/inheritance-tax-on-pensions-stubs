@@ -31,7 +31,7 @@ tests {
   });
   
   test("Returns both versions of the amendment report", function () {
-      const reports = res.body.success.ihtpOverview.filter(
+      const reports = res.body.ihtNoticeOverviewResponse.ihtNoticeDetails.filter(
         report => report.ihtPaymentReference === "A556789/26A999999"
       );
       expect(reports).to.have.lengthOf(2);
@@ -41,9 +41,9 @@ tests {
       );
   });
   
-  test("Returns two additional paid version 001 reports", function () {
-      const reports = res.body.success.ihtpOverview.filter(
-        report => report.ihtStatus === "Paid" && report.ihtVersion === "001"
+  test("Returns two additional allocated version 001 reports", function () {
+      const reports = res.body.ihtNoticeOverviewResponse.ihtNoticeDetails.filter(
+        report => report.ihtStatus === "Allocated" && report.ihtVersion === "001"
       );
       expect(reports).to.have.lengthOf(3);
       expect(reports.map(report => report.fbNumber)).to.deep.equal(

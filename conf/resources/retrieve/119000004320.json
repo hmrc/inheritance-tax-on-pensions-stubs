@@ -1,4 +1,4 @@
-{ 
+{
   "ihtNoticeResponse": {
     "schemeDetails": {
       "pstr": "24000001IN",
@@ -7,7 +7,7 @@
       "schemeEndDate": "2030-01-01"
     },
     "reportDetails": {
-      "submissionDate": "2026-07-14T16:42:20Z",
+      "submissionDate": "2026-11-01T16:42:20Z",
       "ihtPaymentReference": "A123456/25A629671",
       "ihtVersion": "001",
       "ihtPaid": false
@@ -24,9 +24,10 @@
       "deceasedDetails": {
         "deceasedsDob": "1950-01-01",
         "deceasedsDod": "2026-01-01",
-        "ihtRefNumber": "A123456/25A"
-      },
-      "estateRepresentative": "02"
+        "ihtRefNumber": "A123456/25A",
+        "noticeSubmittedBy": "01",
+        "estateRepresentative": "01"
+      }
     },
     "personalRep": {
       "typeOfPr": "01",
@@ -45,8 +46,7 @@
       }
     },
     "ihTaxInformation": {
-      "dateNoticeReceived": "2026-02-02",
-      "noticeSubmittedByPr": "Yes",
+      "dateNoticeReceived": "2026-10-01",
       "knownBeneficiaries": "Yes",
       "totalIhtPayable": 100.00,
       "totalInterestPayable": 10.00,
@@ -58,7 +58,7 @@
           "beneficiaryType": "01",
           "beneficiaryPersonalDetails": {
             "title": "Mr",
-            "firstForename": "FirstnameB",
+            "firstForename": "Firstname",
             "secondForename": "W",
             "surname": "Surname",
             "ninoExist": "No",
@@ -68,7 +68,7 @@
             "addressLine1": "1 ABCDE Street",
             "addressLine2": "Other place",
             "addressLine3": "line3",
-            "addressLine4": "Anytown",
+            "addressLine4": "line4",
             "postCode": "ZZ1 1ZZ",
             "country": "GB"
           },
@@ -93,7 +93,7 @@
             "addressLine1": "1 ABCDE Street",
             "addressLine2": "Other place",
             "addressLine3": "line3",
-            "addressLine4": "Anytown",
+            "addressLine4": "line4",
             "postCode": "ZZ1 1ZZ",
             "country": "GB"
           },
@@ -116,3 +116,4 @@
     }
   }
 }
+

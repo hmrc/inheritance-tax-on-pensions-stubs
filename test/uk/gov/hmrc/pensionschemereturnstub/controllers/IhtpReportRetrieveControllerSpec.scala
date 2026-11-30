@@ -200,7 +200,7 @@ class IhtpReportRetrieveControllerSpec extends SpecBase with APIResponses {
       contentAsJson(versionTwoByPaymentReference) mustBe contentAsJson(versionTwoByFbNumber)
     }
 
-    "return the additional paid version 001 reports by fbNumber and ihtPaymentReference" in {
+    "return the additional allocated version 001 reports by fbNumber and ihtPaymentReference" in {
       Seq(
         ("119000004362", "F246810/26B999999"),
         ("119000004363", "A975310/26C999999")
