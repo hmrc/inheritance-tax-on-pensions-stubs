@@ -183,10 +183,10 @@ class IhtpReportSubmissionControllerSpec extends SpecBase with APIResponses {
       val result = controller.postIhtpReport()(postRequest)
       status(result) mustBe Status.BAD_REQUEST
       val content = contentAsJson(result)
-      (JsPath \ "failures" \ 0 \ "reason")(content) mustBe List(
+      (JsPath \ "error" \ "message")(content) mustBe List(
         JsString("Submission has not passed validation. Invalid parameter srn.")
       )
-      (JsPath \ "failures" \ 0 \ "code")(content) mustBe List(JsString("INVALID_SRN"))
+      (JsPath \ "error" \ "code")(content) mustBe List(JsString("INVALID_SRN"))
     }
 
     "return 500-InternalServerError for an srn" in {
@@ -196,10 +196,10 @@ class IhtpReportSubmissionControllerSpec extends SpecBase with APIResponses {
       val result = controller.postIhtpReport()(postRequest)
       status(result) mustBe Status.INTERNAL_SERVER_ERROR
       val content = contentAsJson(result)
-      (JsPath \ "failures" \ 0 \ "reason")(content) mustBe List(
+      (JsPath \ "error" \ "message")(content) mustBe List(
         JsString("Something went wrong.")
       )
-      (JsPath \ "failures" \ 0 \ "code")(content) mustBe List(JsString("INTERNAL_SERVER_ERROR"))
+      (JsPath \ "error" \ "code")(content) mustBe List(JsString("INTERNAL_SERVER_ERROR"))
     }
 
     "return 503-ServiceUnavailable for an srn" in {
@@ -209,10 +209,10 @@ class IhtpReportSubmissionControllerSpec extends SpecBase with APIResponses {
       val result = controller.postIhtpReport()(postRequest)
       status(result) mustBe Status.SERVICE_UNAVAILABLE
       val content = contentAsJson(result)
-      (JsPath \ "failures" \ 0 \ "reason")(content) mustBe List(
+      (JsPath \ "error" \ "reason")(content) mustBe List(
         JsString("The remote endpoint has indicated that the service is unavailable")
       )
-      (JsPath \ "failures" \ 0 \ "code")(content) mustBe List(JsString("SERVICE_UNAVAILABLE"))
+      (JsPath \ "error" \ "code")(content) mustBe List(JsString("SERVICE_UNAVAILABLE"))
     }
 
     "return 422-UnprocessableEntity for an srn" in {
@@ -222,10 +222,10 @@ class IhtpReportSubmissionControllerSpec extends SpecBase with APIResponses {
       val result = controller.postIhtpReport()(postRequest)
       status(result) mustBe Status.UNPROCESSABLE_ENTITY
       val content = contentAsJson(result)
-      (JsPath \ "failures" \ 0 \ "reason")(content) mustBe List(
+      (JsPath \ "errors" \ 0 \ "text")(content) mustBe List(
         JsString("The remote endpoint returned unprocessable")
       )
-      (JsPath \ "failures" \ 0 \ "code")(content) mustBe List(JsString("UNPROCESSABLE_ENTITY"))
+      (JsPath \ "errors" \ 0 \ "code")(content) mustBe List(JsString("UNPROCESSABLE_ENTITY"))
     }
   }
 }
