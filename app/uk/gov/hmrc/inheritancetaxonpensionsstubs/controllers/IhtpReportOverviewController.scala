@@ -95,12 +95,12 @@ class IhtpReportOverviewController @Inject() (
 
   private def scenarioResponse(
     status: Option[String]
-  )(implicit request: play.api.mvc.Request[?]): Option[Future[Result]] =
+  )(implicit request: play.api.mvc.Request[AnyContent]): Option[Future[Result]] =
     status.map(_.trim.toUpperCase).flatMap {
       case "BAD_REQUEST" => Some(Future.successful(BadRequest(hodBadRequestResponse)))
-      case "SERVER_ERROR" => Some(internalServerError500Response)
-      case "SERVICE_UNAVAILABLE" => Some(serviceUnavailable503Response)
-      case "UNPROCESSABLE" => Some(Future.successful(otherUnprocessable))
+      case "SERVER_ERROR" => Some(internalServerError500Response(request))
+      case "SERVICE_UNAVAILABLE" => Some(serviceUnavailable503Response(request))
+      case "UNPROCESSABLE" => Some(Future.successful(otherUnprocessable(request)))
       case _ => None
     }
 
