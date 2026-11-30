@@ -194,5 +194,46 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       status(result) mustBe Status.BAD_REQUEST
       contentAsJson(result) mustBe hodBadRequestResponse
     }
+
+    "return 422 when no resource exists for the pstr" in {
+      val result = controller.getIhtpOverview()(
+        overviewRequest("?pstr=99999999ZZ&dateFrom=2026-01-01&dateTo=2026-12-31")
+      )
+
+      status(result) mustBe Status.UNPROCESSABLE_ENTITY
+      val reports = (contentAsJson(result) \ "errors" \ "code").as[JsValue]
+      reports.as[String] mustBe "087"
+    }
+
+    "perform a normal lookup when status is unrecognised" in {
+      val result = controller.getIhtpOverview()(
+        overviewRequest("?pstr=24000002IN&dateFrom=2026-01-01&dateTo=2026-12-31&status=NOT_A_STATUS")
+      )
+
+      status(result) mustBe Status.OK
+      val reports = (contentAsJson(result) \ "success" \ "ihtpOverview").as[Seq[JsValue]]
+      reports.size mustBe 1
+    }
+
+    "return only the matching report when ihtPaymentReference is supplied" in {
+      val result = controller.getIhtpOverview()(
+        overviewRequest("?pstr=24000001IN&dateFrom=2026-01-01&dateTo=2026-12-31&ihtPaymentReference=F246810/26B999999")
+      )
+
+      status(result) mustBe Status.OK
+      val reports = (contentAsJson(result) \ "success" \ "ihtpOverview").as[Seq[JsValue]]
+      reports.size mustBe 1
+      (reports.head \ "fbNumber").as[String] mustBe "119000004362"
+    }
+
+    "return only reports whose ihtPaymentReference starts with ihtReference" in {
+      val result = controller.getIhtpOverview()(
+        overviewRequest("?pstr=24000001IN&dateFrom=2026-01-01&dateTo=2026-12-31&ihtReference=A556789")
+      )
+
+      status(result) mustBe Status.OK
+      val reports = (contentAsJson(result) \ "success" \ "ihtpOverview").as[Seq[JsValue]]
+      reports.map(report => (report \ "fbNumber").as[String]) mustBe Seq("119000004360", "119000004361")
+    }
   }
 }
