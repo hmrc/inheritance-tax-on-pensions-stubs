@@ -38,6 +38,7 @@ class IhtpReportSubmissionController @Inject() (
     request.body.asJson match {
       case Some(body) =>
         logger.info(message = s"postIhtpReport - Incoming payload: \n${Json.prettyPrint(body)}\n")
+        logger.info(message = s"postIhtpReport - with headers: \n${request.headers}\n")
 
         Try(body.as[IhtpPaymentNoticeSubmission]) match {
           case Success(submissionResponse) =>
@@ -45,13 +46,15 @@ class IhtpReportSubmissionController @Inject() (
               submissionResponse.ihtNoticeRequest.deceased.deceasedDetails.ihtRefNumber.takeRight(1)
 
             if (significantChar == BAD_REQUEST_CHAR) {
-              invalidSrn400Response
+              invalidSrn400Response(request)
             } else if (significantChar == SERVER_ERROR_CHAR) {
-              internalServerError500Response
+              internalServerError500Response(request)
             } else if (significantChar == SERVICE_UNAVAILABLE_CHAR) {
-              serviceUnavailable503Response
+              serviceUnavailable503Response(request)
             } else if (significantChar == UNPROCESSABLE_ENTITY_CHAR) {
-              unprocessable422Response
+              unprocessable422Response(request)
+            } else if (significantChar == DUPLICATE_SUBMISSION_CHAR) {
+              duplicateSubmission422Response(request)
             } else {
               Future.successful(
                 Created(
@@ -64,6 +67,9 @@ class IhtpReportSubmissionController @Inject() (
                       )
                     )
                   )
+                ).withHeaders(
+                  "Content-Type" -> "application/json",
+                  "CorrelationId" -> request.headers.get("correlationId").getOrElse("")
                 )
               )
             }
