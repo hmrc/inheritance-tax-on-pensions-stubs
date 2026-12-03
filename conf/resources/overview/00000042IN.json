@@ -1,47 +1,47 @@
 {
-  "success": {
-    "ihtpOverview": [
+  "ihtNoticeOverviewResponse": {
+    "ihtNoticeDetails": [
       {
         "fbNumber": "119000004368",
         "submissionDate": "2026-11-05T09:20:00Z",
-        "paymentDueDate": "2027-02-05",
+        "dateNoticeReceived": "2026-10-05",
         "ihtVersion": "001",
         "ihtPaymentReference": "A000042/26C604218",
         "firstForename": "Testdatafirst",
         "surname": "Testdatalast",
-        "ihtStatus": "Paid",
+        "ihtStatus": "Allocated",
         "allocatedDate": "2027-10-31"
       },
       {
         "fbNumber": "119000004369",
         "submissionDate": "2026-11-05T10:35:00Z",
-        "paymentDueDate": "2027-02-06",
+        "dateNoticeReceived": "2026-10-05",
         "ihtVersion": "002",
         "ihtPaymentReference": "A000042/26C604218",
         "firstForename": "Testdatafirst",
         "surname": "Testdatalast",
-        "ihtStatus": "Paid",
+        "ihtStatus": "Allocated",
         "allocatedDate": "2027-10-31"
       },
       {
         "fbNumber": "119000004370",
         "submissionDate": "2026-11-05T11:50:00Z",
-        "paymentDueDate": "2027-02-07",
+        "dateNoticeReceived": "2026-10-05",
         "ihtVersion": "001",
         "ihtPaymentReference": "F420000/26D195307",
         "firstForename": "Firstnamefour",
         "surname": "Lastnamefour",
-        "ihtStatus": "Not reconciled"
+        "ihtStatus": "Submitted"
       },
       {
         "fbNumber": "119000004371",
         "submissionDate": "2026-11-05T13:05:00Z",
-        "paymentDueDate": "2027-02-08",
+        "dateNoticeReceived": "2026-10-05",
         "ihtVersion": "002",
         "ihtPaymentReference": "F420000/26D195307",
         "firstForename": "Firstnamefour",
         "surname": "Lastnamefour",
-        "ihtStatus": "Not reconciled"
+        "ihtStatus": "Submitted"
       }
     ]
   }

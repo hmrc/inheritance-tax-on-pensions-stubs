@@ -26,9 +26,10 @@
       "deceasedDetails": {
         "deceasedsDob": "1948-03-12",
         "deceasedsDod": "2026-01-15",
-        "ihtRefNumber": "A556789/26A"
-      },
-      "estateRepresentative": "02"
+        "ihtRefNumber": "A556789/26A",
+        "noticeSubmittedBy": "01",
+        "estateRepresentative": "02"
+      }
     },
     "personalRep": {
       "prChangeFlag": "Yes",
@@ -49,8 +50,7 @@
     },
     "ihTaxInformation": {
       "ihTaxChangeFlag": "Yes",
-      "dateNoticeReceived": "2027-02-10",
-      "noticeSubmittedByPr": "Yes",
+      "dateNoticeReceived": "2026-10-03",
       "knownBeneficiaries": "Yes",
       "totalIhtPayable": 120.00,
       "totalInterestPayable": 12.00,

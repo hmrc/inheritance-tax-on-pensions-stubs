@@ -49,10 +49,16 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       header("correlationid", result).value mustBe correlationId
 
       val content = contentAsJson(result)
-      (JsPath \ "success" \ "pstr")(content) mustBe empty
-      (JsPath \ "success" \ "ihtpOverview" \ 0 \ "fbNumber")(content) mustBe List(JsString("119000004320"))
-      (JsPath \ "success" \ "ihtpOverview" \ 0 \ "firstForename")(content) mustBe List(JsString("View"))
-      (JsPath \ "success" \ "ihtpOverview" \ 0 \ "surname")(content) mustBe List(JsString("Change"))
+      (JsPath \ "ihtNoticeOverviewResponse" \ "pstr")(content) mustBe empty
+      (JsPath \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails" \ 0 \ "fbNumber")(content) mustBe List(
+        JsString("119000004320")
+      )
+      (JsPath \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails" \ 0 \ "firstForename")(content) mustBe List(
+        JsString("View")
+      )
+      (JsPath \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails" \ 0 \ "surname")(content) mustBe List(
+        JsString("Change")
+      )
     }
 
     "return 200-Ok for a second known pstr" in {
@@ -62,8 +68,8 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
 
       status(result) mustBe Status.OK
       val content = contentAsJson(result)
-      (JsPath \ "success" \ "pstr")(content) mustBe empty
-      (JsPath \ "success" \ "ihtpOverview" \ 0 \ "ihtPaymentReference")(content) mustBe List(
+      (JsPath \ "ihtNoticeOverviewResponse" \ "pstr")(content) mustBe empty
+      (JsPath \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails" \ 0 \ "ihtPaymentReference")(content) mustBe List(
         JsString("A654321/25A999999")
       )
     }
@@ -74,7 +80,7 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       )
 
       status(result) mustBe Status.OK
-      val amendmentReports = (contentAsJson(result) \ "success" \ "ihtpOverview")
+      val amendmentReports = (contentAsJson(result) \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails")
         .as[Seq[JsValue]]
         .filter(report => (report \ "ihtPaymentReference").asOpt[String].contains("A556789/26A999999"))
 
@@ -89,12 +95,12 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
     "return two amendment scenarios with consistent payment statuses for each IHTP-574 scheme" in {
       Seq(
         "24000036IN" -> Map(
-          "A240036/26A836241" -> "Paid",
-          "F360024/26B472915" -> "Not reconciled"
+          "A240036/26A836241" -> "Allocated",
+          "F360024/26B472915" -> "Submitted"
         ),
         "00000042IN" -> Map(
-          "A000042/26C604218" -> "Paid",
-          "F420000/26D195307" -> "Not reconciled"
+          "A000042/26C604218" -> "Allocated",
+          "F420000/26D195307" -> "Submitted"
         )
       ).foreach { case (pstr, expectedStatuses) =>
         val result = controller.getIhtpOverview()(
@@ -102,7 +108,7 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
         )
 
         status(result) mustBe Status.OK
-        val reports = (contentAsJson(result) \ "success" \ "ihtpOverview").as[Seq[JsValue]]
+        val reports = (contentAsJson(result) \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails").as[Seq[JsValue]]
         val amendmentScenarios = reports
           .groupBy(report => (report \ "ihtPaymentReference").as[String])
           .values
@@ -123,16 +129,16 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       }
     }
 
-    "return two additional paid version 001 reports" in {
+    "return two additional allocated version 001 reports" in {
       val result = controller.getIhtpOverview()(
         overviewRequest("?pstr=24000001IN&dateFrom=2026-01-01&dateTo=2026-12-31")
       )
 
       status(result) mustBe Status.OK
-      val paidReports = (contentAsJson(result) \ "success" \ "ihtpOverview")
+      val paidReports = (contentAsJson(result) \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails")
         .as[Seq[JsValue]]
         .filter(report =>
-          (report \ "ihtStatus").as[String] == "Paid" &&
+          (report \ "ihtStatus").as[String] == "Allocated" &&
             (report \ "ihtVersion").as[String] == "001"
         )
 
@@ -211,7 +217,7 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       )
 
       status(result) mustBe Status.OK
-      val reports = (contentAsJson(result) \ "success" \ "ihtpOverview").as[Seq[JsValue]]
+      val reports = (contentAsJson(result) \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails").as[Seq[JsValue]]
       reports.size mustBe 1
     }
 
@@ -221,7 +227,7 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       )
 
       status(result) mustBe Status.OK
-      val reports = (contentAsJson(result) \ "success" \ "ihtpOverview").as[Seq[JsValue]]
+      val reports = (contentAsJson(result) \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails").as[Seq[JsValue]]
       reports.size mustBe 1
       (reports.head \ "fbNumber").as[String] mustBe "119000004362"
     }
@@ -232,7 +238,7 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       )
 
       status(result) mustBe Status.OK
-      val reports = (contentAsJson(result) \ "success" \ "ihtpOverview").as[Seq[JsValue]]
+      val reports = (contentAsJson(result) \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails").as[Seq[JsValue]]
       reports.map(report => (report \ "fbNumber").as[String]) mustBe Seq("119000004360", "119000004361")
     }
   }

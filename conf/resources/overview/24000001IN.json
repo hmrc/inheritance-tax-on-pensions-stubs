@@ -1,68 +1,67 @@
 {
-  "success": {
-    "ihtpOverview": [
+  "ihtNoticeOverviewResponse": {
+    "ihtNoticeDetails": [
       {
         "fbNumber": "119000004320",
         "submissionDate": "2026-11-01T16:42:20Z",
-        "paymentDueDate": "2027-03-09",
+        "dateNoticeReceived": "2026-10-01",
         "ihtVersion": "001",
         "ihtPaymentReference": "A123456/25A629671",
-        "nino": "AA123456A",
         "firstForename": "View",
         "surname": "Change",
-        "ihtStatus": "Not reconciled"
+        "ihtStatus": "Submitted"
       },
       {
         "fbNumber": "119000004321",
         "submissionDate": "2026-11-02T16:42:20Z",
-        "paymentDueDate": "2027-04-06",
+        "dateNoticeReceived": "2026-10-02",
         "ihtVersion": "001",
         "ihtPaymentReference": "A123456/25A629672",
         "firstForename": "No",
         "surname": "Beneficiaries",
-        "ihtStatus": "Not reconciled"
+        "ihtStatus": "Submitted"
       },
       {
         "fbNumber": "119000004360",
         "submissionDate": "2026-11-01T10:00:00Z",
-        "paymentDueDate": "2027-01-20",
+        "dateNoticeReceived": "2026-10-01",
         "ihtVersion": "001",
         "ihtPaymentReference": "A556789/26A999999",
         "firstForename": "FirstnameA",
         "surname": "Surname",
-        "ihtStatus": "Paid",
+        "ihtStatus": "Allocated",
         "allocatedDate": "2027-10-31"
       },
       {
         "fbNumber": "119000004361",
         "submissionDate": "2026-11-03T14:30:00Z",
-        "paymentDueDate": "2027-03-17",
+        "dateNoticeReceived": "2026-10-03",
         "ihtVersion": "002",
         "ihtPaymentReference": "A556789/26A999999",
         "firstForename": "FirstnameA",
         "surname": "Surname",
-        "ihtStatus": "Not reconciled"
+        "ihtStatus": "Submitted"
       },
       {
         "fbNumber": "119000004362",
         "submissionDate": "2026-11-02T09:15:00Z",
-        "paymentDueDate": "2027-01-24",
+        "dateNoticeReceived": "2026-10-02",
         "ihtVersion": "001",
         "ihtPaymentReference": "F246810/26B999999",
         "firstForename": "Paid",
         "surname": "Surname",
-        "ihtStatus": "Paid",
+        "ihtStatus": "Allocated",
         "allocatedDate": "2027-10-31"
       },
       {
         "fbNumber": "119000004363",
         "submissionDate": "2026-11-03T11:45:00Z",
-        "paymentDueDate": "2027-01-25",
+        "dateNoticeReceived": "2026-10-03",
         "ihtVersion": "001",
         "ihtPaymentReference": "A975310/26C999999",
         "firstForename": "Paid",
         "surname": "Surname",
-        "ihtStatus": "Paid",
+        "ihtStatus": "Allocated",
         "allocatedDate": "2027-10-31"
       }
     ]

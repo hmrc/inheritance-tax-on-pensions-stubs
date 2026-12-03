@@ -16,9 +16,14 @@
 
 package uk.gov.hmrc.inheritancetaxonpensionsstubs.models
 
-import play.api.libs.json._
-import play.api.libs.functional.syntax._
-import uk.gov.hmrc.inheritancetaxonpensionsstubs.models.etmp.{IndividualOrOrg, IndividualOrTrust, YesNo}
+import play.api.libs.json.*
+import play.api.libs.functional.syntax.*
+import uk.gov.hmrc.inheritancetaxonpensionsstubs.models.etmp.{
+  IndividualOrOrg,
+  IndividualOrTrust,
+  NoticeSubmittedBy,
+  YesNo
+}
 
 case class IhtpPaymentNoticeSubmission(
   ihtNoticeRequest: IhtNoticeRequest
@@ -56,8 +61,7 @@ object ReportDetails {
 case class Deceased(
   deceasedChangeFlag: Option[YesNo] = None,
   deceasedPersonalDetails: DeceasedPersonalDetails,
-  deceasedDetails: DeceasedDetails,
-  estateRepresentative: String
+  deceasedDetails: DeceasedDetails
 )
 
 object Deceased {
@@ -83,7 +87,9 @@ object DeceasedPersonalDetails {
 case class DeceasedDetails(
   deceasedsDob: String,
   deceasedsDod: String,
-  ihtRefNumber: String
+  ihtRefNumber: String,
+  noticeSubmittedBy: NoticeSubmittedBy,
+  estateRepresentative: String
 )
 
 object DeceasedDetails {
@@ -248,7 +254,6 @@ object IhtpPaymentNoticeResponse {
 case class IhTaxInformation(
   ihTaxChangeFlag: Option[YesNo] = None,
   dateNoticeReceived: String,
-  noticeSubmittedByPr: YesNo,
   knownBeneficiaries: Option[YesNo],
   totalIhtPayable: Option[Double],
   totalInterestPayable: Option[Double],

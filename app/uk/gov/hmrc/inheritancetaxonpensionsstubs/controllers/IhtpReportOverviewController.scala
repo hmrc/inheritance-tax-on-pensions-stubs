@@ -20,9 +20,8 @@ import play.api.libs.json.{JsArray, JsObject, JsString, Json}
 import play.api.mvc.{Action, AnyContent, ControllerComponents, Result}
 import uk.gov.hmrc.inheritancetaxonpensionsstubs.services.ResourceService
 
-import java.time.format.DateTimeFormatter
 import javax.inject.{Inject, Singleton}
-import java.time.{Instant, LocalDate, LocalDateTime, OffsetDateTime}
+import java.time.{Instant, LocalDate, OffsetDateTime}
 import scala.concurrent.Future
 import scala.util.Try
 
@@ -41,7 +40,9 @@ class IhtpReportOverviewController @Inject() (
           } else {
             val maybeOverview = resourceService
               .getResource("overview", pstr)
-              .map(json => (json \ "success" \ "ihtpOverview").asOpt[Seq[JsObject]].getOrElse(Seq.empty))
+              .map(json =>
+                (json \ "ihtNoticeOverviewResponse" \ "ihtNoticeDetails").asOpt[Seq[JsObject]].getOrElse(Seq.empty)
+              )
 
             maybeOverview match {
               case Some(overview) =>
@@ -65,8 +66,8 @@ class IhtpReportOverviewController @Inject() (
                     withCorrelationId(
                       Ok(
                         Json.obj(
-                          "success" -> Json.obj(
-                            "ihtpOverview" -> JsArray(filtered)
+                          "ihtNoticeOverviewResponse" -> Json.obj(
+                            "ihtNoticeDetails" -> JsArray(filtered)
                           )
                         )
                       )
