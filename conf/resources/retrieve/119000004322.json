@@ -25,9 +25,10 @@
       "deceasedDetails": {
         "deceasedsDob": "1955-03-15",
         "deceasedsDod": "2026-02-20",
-        "ihtRefNumber": "A654321/25A"
-      },
-      "estateRepresentative": "02"
+        "ihtRefNumber": "A654321/25A",
+        "noticeSubmittedBy": "01",
+        "estateRepresentative": "02"
+      }
     },
     "personalRep": {
       "typeOfPr": "01",
@@ -46,8 +47,7 @@
       }
     },
     "ihTaxInformation": {
-      "dateNoticeReceived": "2026-02-02",
-      "noticeSubmittedByPr": "Yes",
+      "dateNoticeReceived": "2026-10-01",
       "knownBeneficiaries": "Yes",
       "totalIhtPayable": 100.00,
       "totalInterestPayable": 10.00,

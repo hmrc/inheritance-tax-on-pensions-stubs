@@ -24,9 +24,10 @@
       "deceasedDetails": {
         "deceasedsDob": "1948-03-12",
         "deceasedsDod": "2026-01-15",
-        "ihtRefNumber": "F360024/26B"
-      },
-      "estateRepresentative": "02"
+        "ihtRefNumber": "F360024/26B",
+        "noticeSubmittedBy": "01",
+        "estateRepresentative": "02"
+      }
     },
     "personalRep": {
       "typeOfPr": "01",
@@ -46,8 +47,7 @@
     },
     "ihTaxInformation": {
       "ihTaxChangeFlag": "Yes",
-      "dateNoticeReceived": "2026-02-10",
-      "noticeSubmittedByPr": "Yes",
+      "dateNoticeReceived": "2026-10-01",
       "knownBeneficiaries": "Yes",
       "totalIhtPayable": 120.00,
       "totalInterestPayable": 12.00,

@@ -95,7 +95,6 @@ The last character of the `inheritanceTaxReference` is used to return specific e
 - `pstr` - required
 - `dateFrom` - required, for example `2026-01-01`
 - `dateTo` - required, for example `2026-12-31`
-- `ihtStatus` - optional, for example `Not reconciled`, `In progress` or `Paid`
 - `ihtPaymentReference` - optional, for example `A123456/25A999999`
 - `ihtReference` - optional, for example `A123456/25A`
 - `nino` - optional, for example `AA123456A`
@@ -119,13 +118,9 @@ against representative obsolete versions.
 
 | Scenario | Query values | Response |
 | --- | --- | --- |
-| Successful overview list | Known `pstr`, matching `dateFrom` / `dateTo`, no `status` | `200 OK` with all matching overview records |
-| Successful filtered overview list | Known `pstr`, matching `dateFrom` / `dateTo`, `status=Not reconciled` | `200 OK` with matching not reconciled overview records |
-| Successful filtered overview list | Known `pstr`, matching `dateFrom` / `dateTo`, `status=In progress` | `200 OK` with matching in progress overview records |
-| Successful filtered overview list | Known `pstr`, matching `dateFrom` / `dateTo`, `status=Paid` | `200 OK` with the two additional paid version 001 records |
-| No records found | Unknown `pstr` | `422 Unprocessable Entity` |
-| No records found | Known `pstr`, date range with no matching overview records | `422 Unprocessable Entity` |
-| No records found | Known `pstr`, normal `status` value with no matching overview records | `422 Unprocessable Entity` |
+| Successful overview list | Known `pstr`, matching `dateFrom` / `dateTo` | `200 OK` with all matching overview records |
+| No records found | Unknown `pstr` | `422 Unprocessable Entity - with code 087` |
+| No records found | Known `pstr`, date range with no matching overview records | `422 Unprocessable Entity - with code 087` |
 | Failing with unprocessable | `nino=AA422422A` | `422 Unprocessable Entity` |
 | Forced no unprocessable response | `status=UNPROCESSABLE` | `422 Unprocessable Entity` |
 | Forced bad request response | `status=BAD_REQUEST` | `400 Bad Request` |
@@ -160,12 +155,12 @@ Stubbed fbNumbers:
 - `119000004322` (PSTR: 24000002IN)
 - `119000004360` (PSTR: 24000001IN, amendment version 001)
 - `119000004361` (PSTR: 24000001IN, amendment version 002)
-- `119000004362` (PSTR: 24000001IN, paid version 001)
-- `119000004363` (PSTR: 24000001IN, paid version 001)
-- `119000004364` and `119000004365` (PSTR: 24000036IN, paid amendment versions 001 and 002)
-- `119000004366` and `119000004367` (PSTR: 24000036IN, not reconciled amendment versions 001 and 002)
-- `119000004368` and `119000004369` (PSTR: 00000042IN, paid amendment versions 001 and 002)
-- `119000004370` and `119000004371` (PSTR: 00000042IN, not reconciled amendment versions 001 and 002)
+- `119000004362` (PSTR: 24000001IN, allocated version 001)
+- `119000004363` (PSTR: 24000001IN, allocated version 001)
+- `119000004364` and `119000004365` (PSTR: 24000036IN, allocated amendment versions 001 and 002)
+- `119000004366` and `119000004367` (PSTR: 24000036IN, submitted amendment versions 001 and 002)
+- `119000004368` and `119000004369` (PSTR: 00000042IN, allocated amendment versions 001 and 002)
+- `119000004370` and `119000004371` (PSTR: 00000042IN, submitted amendment versions 001 and 002)
 
 Stubbed ihtPaymentReference + version combinations:
 
@@ -174,10 +169,10 @@ Stubbed ihtPaymentReference + version combinations:
 - `A556789/26A758204` + `002` (PSTR: 24000001IN, current amended report)
 - `F246810/26B314159` + `001` (PSTR: 24000001IN, paid Firstname Middlename Surname report)
 - `A975310/26C271828` + `001` (PSTR: 24000001IN, paid FirstnameA MiddlenameA Surname report)
-- `A240036/26A836241` + `001` or `002` (PSTR: 24000036IN, paid amendment)
-- `F360024/26B472915` + `001` or `002` (PSTR: 24000036IN, not reconciled amendment)
-- `A000042/26C604218` + `001` or `002` (PSTR: 00000042IN, paid amendment)
-- `F420000/26A195307` + `001` or `002` (PSTR: 00000042IN, not reconciled amendment)
+- `A240036/26A836241` + `001` or `002` (PSTR: 24000036IN, allocated amendment)
+- `F360024/26B472915` + `001` or `002` (PSTR: 24000036IN, submitted amendment)
+- `A000042/26C604218` + `001` or `002` (PSTR: 00000042IN, allocated amendment)
+- `F420000/26A195307` + `001` or `002` (PSTR: 00000042IN, submitted amendment)
 
 #### Amendment stub scenario
 
@@ -186,7 +181,7 @@ The overview for PSTR `24000001IN` contains two versions of the report identifie
 
 | Version | fbNumber | Retrieve status | Change flags |
 | --- | --- | --- | --- |
-| `001` | `119000004360` | `Paid` | Change flags are omitted |
+| `001` | `119000004360` | `Allocated` | Change flags are omitted |
 | `002` | `119000004361` | `Submitted` | `ihTaxChangeFlag` and the wrapper's `beneficiariesChangeFlag` are `Yes` |
 
 Both versions can be retrieved either by their fbNumber or by `A556789/26A758204` with the corresponding version number. The
@@ -194,14 +189,14 @@ deceased and PR details are unchanged. Version 002 increases the tax totals and 
 Change flags are omitted for initial version `001` reports. Later versions set flags to `Yes` for changed sections.
 The beneficiary flag is held on the wrapper, not on individual entries in `beneficiaryDetails`.
 
-#### Additional paid version 001 scenarios
+#### Additional allocated version 001 scenarios
 
 | fbNumber | Payment reference | Deceased                       | Overview status | Retrieve status | Version |
 | --- | --- |--------------------------------| --- | --- | --- |
-| `119000004362` | `F246810/26B314159` | Firstname Middlename Surname   | `Paid` | `Paid` | `001` |
-| `119000004363` | `A975310/26C271828` | FirstnameA MiddlenameA Surname | `Paid` | `Paid` | `001` |
+| `119000004362` | `F246810/26B314159` | Firstname Middlename Surname   | `Allocated` | `Allocated` | `001` |
+| `119000004363` | `A975310/26C271828` | FirstnameA MiddlenameA Surname | `Allocated` | `Allocated` | `001` |
 
-Both reports are included in the unfiltered overview for PSTR `24000001IN`, can be selected with `status=Paid`, and can be
+Both reports are included in the unfiltered overview for PSTR `24000001IN`, and can be
 retrieved either by their fbNumber or by their payment reference with `versionNumber=001`.
 
 | Scenario | Query values | Response |
@@ -255,17 +250,17 @@ Useful requests:
 
 - `Ping` - checks the stubs service is running
 - `Submit - Success` - exercises the successful submit report response
-- `Overview - Success` - exercises the successful overview response, including amendment versions and the two paid version 001 reports
+- `Overview - Success` - exercises the successful overview response, including amendment versions and the two allocated version 001 reports
 - `Overview - No Records 422` - exercises the no records overview response
 - `Overview - Bad Request 400` - exercises the forced bad request overview response
 - `Overview - Server Error 500` - exercises the forced internal server error overview response
 - `Overview - Service Unavailable 503` - exercises the forced service unavailable overview response
 - `Retrieve - Success (fbNumber)` - exercises the successful retrieve by fbNumber response
 - `Retrieve - Success (paymentReference + version)` - exercises the successful retrieve by payment reference response
-- `Retrieve - Amendment Version 001` - retrieves the pinned paid version
+- `Retrieve - Amendment Version 001` - retrieves the pinned allocated version
 - `Retrieve - Amendment Version 002` - retrieves the current version and its change flags
-- `Retrieve - Paid Version 001 (Firstname Surname)` - retrieves the additional paid Firstname Middlename Surname report
-- `Retrieve - Paid Version 001 (FirstnameA Surname)` - retrieves the additional paid FirstnameA MiddlenameA Surname report
+- `Retrieve - Allocated Version 001 (Firstname Surname)` - retrieves the additional allocated Firstname Middlename Surname report
+- `Retrieve - Allocated Version 001 (FirstnameA Surname)` - retrieves the additional allocated FirstnameA MiddlenameA Surname report
 - `Retrieve - No Records 422` - exercises the no records retrieve response
 - `Retrieve - PSTR Mismatch 422` - exercises the PSTR mismatch retrieve response
 - `Retrieve - Bad Request 400` - exercises the bad request retrieve response
