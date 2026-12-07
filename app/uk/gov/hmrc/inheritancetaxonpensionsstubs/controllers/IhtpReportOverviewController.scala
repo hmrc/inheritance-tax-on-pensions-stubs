@@ -61,7 +61,7 @@ class IhtpReportOverviewController @Inject() (
 
                 Future.successful(
                   if (filtered.isEmpty) {
-                    noRecordsFound
+                    withCorrelationId(noRecordsFound)
                   } else {
                     withCorrelationId(
                       Ok(
@@ -75,12 +75,12 @@ class IhtpReportOverviewController @Inject() (
                   }
                 )
               case None =>
-                Future.successful(noRecordsFound)
+                Future.successful(withCorrelationId(noRecordsFound))
             }
           }
         }
       case _ =>
-        Future.successful(BadRequest(hodBadRequestResponse))
+        Future.successful(withCorrelationId(BadRequest(hodBadRequestResponse)))
     }
   }
 
