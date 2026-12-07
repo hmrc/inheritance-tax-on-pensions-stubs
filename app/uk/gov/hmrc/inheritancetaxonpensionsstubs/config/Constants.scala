@@ -22,5 +22,6 @@ object Constants {
   val SERVER_ERROR_CHAR: String = "C"
   val SERVICE_UNAVAILABLE_CHAR: String = "D"
   val UNPROCESSABLE_ENTITY_CHAR: String = "E"
+  val DUPLICATE_SUBMISSION_CHAR: String = "F"
 
 }

@@ -182,7 +182,7 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       )
 
       status(result) mustBe Status.INTERNAL_SERVER_ERROR
-      (JsPath \ "failures" \ 0 \ "code")(contentAsJson(result)) mustBe List(JsString("INTERNAL_SERVER_ERROR"))
+      (JsPath \ "error" \ "code")(contentAsJson(result)) mustBe List(JsString("INTERNAL_SERVER_ERROR"))
     }
 
     "return 503-ServiceUnavailable when status is SERVICE_UNAVAILABLE" in {
@@ -191,7 +191,7 @@ class IhtpReportOverviewControllerSpec extends SpecBase with APIResponses {
       )
 
       status(result) mustBe Status.SERVICE_UNAVAILABLE
-      (JsPath \ "failures" \ 0 \ "code")(contentAsJson(result)) mustBe List(JsString("SERVICE_UNAVAILABLE"))
+      (JsPath \ "error" \ "code")(contentAsJson(result)) mustBe List(JsString("SERVICE_UNAVAILABLE"))
     }
 
     "return 400-BadRequest when mandatory query params are missing" in {
