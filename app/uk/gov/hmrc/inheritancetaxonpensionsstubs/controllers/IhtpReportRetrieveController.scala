@@ -37,7 +37,7 @@ class IhtpReportRetrieveController @Inject() (
 
     pstr match {
       case None =>
-        Future.successful(BadRequest(hodBadRequestResponse))
+        Future.successful(withCorrelationId(BadRequest(hodBadRequestResponse)))
       case Some(pstrValue) =>
         (fbNumber, ihtPaymentReference, versionNumber) match {
           case (Some(_), None, None) =>
@@ -45,9 +45,9 @@ class IhtpReportRetrieveController @Inject() (
           case (None, Some(prn), Some(vn)) =>
             handleRetrieval(s"${prn.replace("/", "_")}_$vn", pstrValue)
           case (None, None, None) =>
-            Future.successful(BadRequest(hodBadRequestResponse))
+            Future.successful(withCorrelationId(BadRequest(hodBadRequestResponse)))
           case _ =>
-            Future.successful(BadRequest(hodBadRequestResponse))
+            Future.successful(withCorrelationId(BadRequest(hodBadRequestResponse)))
         }
     }
   }
